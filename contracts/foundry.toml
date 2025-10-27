@@ -1,0 +1,24 @@
+[profile.default]
+src = "src"
+out = "out"
+libs = ["lib"]
+remappings = [
+    "@openzeppelin/contracts/=lib/openzeppelin-contracts/contracts/",
+    "forge-std/=lib/forge-std/src/"
+]
+solc_version = "0.8.20"
+via_ir = false
+optimizer = true
+optimizer_runs = 20000
+ignored_paths = [
+    "lib/openzeppelin-contracts/test",
+    "lib/openzeppelin-contracts/certora",
+    "lib/openzeppelin-contracts/docs",
+    "lib/openzeppelin-contracts/audits",
+    "lib/openzeppelin-contracts/lib"
+]
+
+[fmt]
+line_length = 120
+
+# See more config options https://github.com/foundry-rs/foundry/blob/master/crates/config/README.md#all-options
