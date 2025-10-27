@@ -7,3 +7,4 @@ export function useContractAddress() {
     oracle: priceOracleAddress,
   }
 }
+

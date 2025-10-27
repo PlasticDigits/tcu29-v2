@@ -9,3 +9,4 @@ export const useSessionStore = create<SessionState>((set) => ({
   slippageBps: 30,
   setSlippageBps: (value) => set({ slippageBps: value }),
 }))
+
