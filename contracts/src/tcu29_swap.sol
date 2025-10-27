@@ -40,7 +40,7 @@ contract Tcu29Swap is AccessManaged, ReentrancyGuard {
 
     IERC20 public immutable usdt;
     IERC20 public immutable tcu29;
-    address public immutable treasury;
+    address public treasury;
     IPriceOracle public immutable oracle;
 
     uint16 public feeBps = DEFAULT_FEE_BPS;
@@ -134,6 +134,11 @@ contract Tcu29Swap is AccessManaged, ReentrancyGuard {
         uint16 previousFee = feeBps;
         feeBps = newFeeBps;
         emit FeeUpdated(previousFee, newFeeBps);
+    }
+
+    function setTreasury(address newTreasury) external restricted {
+        require(newTreasury != address(0), "Invalid treasury");
+        treasury = newTreasury;
     }
 
     function _withdrawToken(IERC20 token, uint256 amount) internal {
