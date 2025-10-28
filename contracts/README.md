@@ -1,54 +1,29 @@
-## Foundry
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
 
-Foundry consists of:
+### Deploy Tcu29Swap
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
-
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
+Set the required environment variables (can be provided via `.env`):
 
 ```shell
-$ forge build
+export USDT_ADDRESS=<usdt_token_address>
+export TCU29_ADDRESS=<tcu29_token_address>
+export TREASURY_ADDRESS=<treasury_address>
+export ORACLE_ADDRESS=<price_oracle_address>
+export MANAGER_ADDRESS=<manager_address>
+# Optional if you already have an AccessManager deployed
+export ACCESS_MANAGER=<access_manager_address>
 ```
 
-### Test
+Then run the deployment script:
 
 ```shell
-$ forge test
+forge script script/DeployTcu29Swap.s.sol:DeployTcu29Swap \
+  --rpc-url $RPC_URL \
+  --private-key $PRIVATE_KEY \
+  --broadcast
 ```
 
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
+The script deploys `AccessManager` if `ACCESS_MANAGER` is not provided, deploys `Tcu29Swap`, and configures roles for the treasury and manager addresses.
 ```
 
 ### Cast
