@@ -1,5 +1,11 @@
-const swapAddress = import.meta.env.VITE_TCU_SWAP_ADDRESS
-const accessAddress = import.meta.env.VITE_ACCESS_MANAGER_ADDRESS
+const defaultSwapAddress: `0x${string}` = '0x1164aE278D59ec514024A03730fA2E0d54229422'
+const defaultAccessManagerAddress: `0x${string}` = '0x57c2AC2d2D65AFEa8789e7381b26676d3BE0b282'
+
+const swapAddress =
+  (import.meta.env.VITE_TCU_SWAP_ADDRESS as `0x${string}` | undefined) ?? defaultSwapAddress
+const accessAddress =
+  (import.meta.env.VITE_ACCESS_MANAGER_ADDRESS as `0x${string}` | undefined) ??
+  defaultAccessManagerAddress
 
 const rpcFallback = [
   'https://bsc-dataseed.bnbchain.org',
